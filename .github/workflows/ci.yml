@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run zero-dependency test suite
+        env:
+          PYTHONPATH: src
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python -m unittest discover -s tests -v
+      - name: Smoke test demo vault CLI
+        env:
+          PYTHONPATH: src
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          python -m ddesk.cli init /tmp/ci-demo --demo
+          python -m ddesk.cli init-agents --vault /tmp/ci-demo
+          python -m ddesk.cli check --vault /tmp/ci-demo
+          python -m ddesk.cli run --vault /tmp/ci-demo --offline --ingest
+          python -m ddesk.cli survival --vault /tmp/ci-demo

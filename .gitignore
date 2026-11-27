@@ -1,0 +1,14 @@
+.DS_Store
+.obsidian/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.venv/
+.pytest_cache/
+.ruff_cache/
+Desk/.cache/
+demo/vault/
+.obsidian/

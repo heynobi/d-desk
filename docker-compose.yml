@@ -1,0 +1,13 @@
+services:
+  d-desk:
+    build: .
+    ports:
+      - "8765:8765"
+    volumes:
+      # Point to your local vault directory (create one first with `ddesk init ./my-vault`)
+      - ./my-vault:/vault
+    environment:
+      DDESK_VAULT: /vault
+      # Optional: set auth_mode = "bearer_env" in desk.toml and pass a strong token here
+      # DDESK_AUTH_TOKEN: change-me-to-a-long-random-token
+    restart: unless-stopped

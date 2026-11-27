@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="ddesk-token" content="__DDESK_TOKEN__" />
+  <meta name="ddesk-read-only" content="__DDESK_READ_ONLY__" />
+  <title>d-desk · Decision Desk</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="brand" data-tab="home" type="button" title="Home overview">
+        <span class="brand-mark">d</span>
+        <span class="brand-text">
+          <strong id="vault-name">d-desk</strong>
+          <small id="vault-meta">Decision Desk</small>
+        </span>
+      </button>
+
+      <nav class="tabs" role="tablist" aria-label="Persona workspaces">
+        <button class="tab is-active" role="tab" aria-selected="true" data-tab="home" type="button">Home</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="researcher" type="button">
+          Researcher <span class="tab-sub">Signals</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="trader" type="button">
+          Trader <span class="tab-sub">Strategies</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="auditor" type="button">
+          Auditor <span class="tab-sub">Survivorship</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="desk" type="button">
+          Desk <span class="tab-sub">System</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="topbar-right">
+      <label class="refresh-select" title="Auto-refresh interval">
+        <span class="sr-only">Auto-refresh interval</span>
+        <select id="auto-refresh-select" aria-label="Auto-refresh interval">
+          <option value="0">Refresh: Manual</option>
+          <option value="60000">Auto: 1m</option>
+          <option value="300000">Auto: 5m</option>
+          <option value="900000">Auto: 15m</option>
+        </select>
+      </label>
+      <button id="global-refresh-btn" class="btn btn-ghost" type="button" title="Reload all data">
+        ↻ Refresh
+      </button>
+      <button id="theme-toggle-btn" class="btn btn-ghost" type="button" title="Toggle light / dark theme">
+        Theme: Auto
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="status-toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- HOME: Summary widgets linking directly to their owning persona tabs -->
+    <section id="panel-home" class="panel is-active" role="tabpanel">
+      <div class="section-head">
+        <div>
+          <h1>Overview</h1>
+          <p class="muted" id="home-timestamp">Loading vault snapshot…</p>
+        </div>
+        <div class="section-actions">
+          <button class="btn btn-sm" data-copy-cmd="run" type="button">📋 Copy `ddesk run`</button>
+          <button class="btn btn-sm" data-refresh-section="home" type="button">↻ Refresh Home</button>
+        </div>
+      </div>
+
+      <div id="home-widgets" class="widget-grid"></div>
+    </section>
+
+    <!-- RESEARCHER: Strength-coded Sankey + Inspector + Signals & Backtests -->
+    <section id="panel-researcher" class="panel" role="tabpanel" hidden>
+      <div class="section-head">
+        <div>
+          <h1>Researcher · Signals</h1>
+          <p class="muted">Money-blind signal validation, backtest evidence, and causal flow.</p>
+        </div>
+        <div class="section-actions">
+          <button class="btn btn-sm" data-copy-cmd="test_signals" type="button">📋 Copy `ddesk test-signals`</button>
+          <button class="btn btn-sm" data-copy-cmd="ingest" type="button">📋 Copy `ddesk run --ingest`</button>
+          <button class="btn btn-sm" data-refresh-section="researcher" type="button">↻ Refresh Signals</button>
+        </div>
+      </div>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 id="sankey-title">Signal Flow Sankey</h2>
+            <p class="muted small" id="sankey-subtitle">Hover or click any node to inspect full details or jump straight to its row in the table.</p>
+          </div>
+          <div class="card-controls">
+            <div class="seg" role="group" aria-label="Sankey view">
+              <button class="seg-btn is-active" data-sankey-mode="signals" type="button">Signals Flow</button>
+              <button class="seg-btn" data-sankey-mode="theses" type="button">Theses › Drivers › Stocks › Risks</button>
+            </div>
+            <button class="btn btn-icon" data-refresh-section="researcher" type="button" title="Refresh Sankey">↻</button>
+          </div>
+        </div>
+        <div id="sankey-legend" class="legend"></div>
+        <div class="sankey-layout">
+          <div id="sankey-wrap" class="sankey-wrap"></div>
+          <aside id="sankey-inspector" class="sankey-inspector" aria-live="polite"></aside>
+        </div>
+      </article>
+
+      <article class="card" id="signals-table-card">
+        <div class="card-head">
+          <div>
+            <h2>Signals &amp; Signal Testing</h2>
+            <p class="muted small">Every signal's strength, verdict, rationale, counter-evidence, and backtest record.</p>
+          </div>
+          <div class="card-controls">
+            <select id="sig-filter-verdict" aria-label="Filter by verdict">
+              <option value="all">All verdicts</option>
+              <option value="signal">Signal</option>
+              <option value="knowledge">Knowledge</option>
+              <option value="contradicted">Contradicted</option>
+              <option value="noise">Noise</option>
+              <option value="unverified">Unverified</option>
+            </select>
+            <select id="sig-filter-usage" aria-label="Filter by usage">
+              <option value="all">Used &amp; Unused</option>
+              <option value="used">Used in Strategy</option>
+              <option value="unused">Unused / Filtered</option>
+            </select>
+            <input id="sig-filter-search" type="search" placeholder="Filter signal or symbol…" aria-label="Search signals" />
+            <button class="btn btn-icon" data-refresh-section="researcher" type="button" title="Refresh signals table">↻</button>
+          </div>
+        </div>
+        <div id="signals-table-wrap" class="table-wrap"></div>
+      </article>
+    </section>
+
+    <!-- TRADER: Summary Header, Multi-Screener Buckets, Plans, Ladders, Rounds + Clickable Stock Audit Trail -->
+    <section id="panel-trader" class="panel" role="tabpanel" hidden>
+      <div class="section-head">
+        <div>
+          <h1>Trader · Strategies</h1>
+          <p class="muted">Multi-screener buckets with thesis confluence, trade rationale, price ladders, and clickable stock audit trails.</p>
+        </div>
+        <div class="section-actions">
+          <button class="btn btn-sm" data-copy-cmd="backtest_log" type="button">📋 Copy `ddesk backtest-log`</button>
+          <button class="btn btn-sm" data-copy-cmd="plan" type="button">📋 Copy `ddesk plan`</button>
+          <button class="btn btn-sm" data-refresh-section="trader" type="button">↻ Refresh Trader</button>
+        </div>
+      </div>
+
+      <div id="trader-summary-strip" class="kpi-strip"></div>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2>Screener Buckets &amp; Thesis Confluence</h2>
+            <p class="muted small">Drop multiple CSVs into <code>Trader/screeners/*.csv</code> or tag buckets in <code>Trader/screener.csv</code>. Click any symbol for its full audit trail.</p>
+          </div>
+          <div class="card-controls">
+            <select id="scr-filter-sector" aria-label="Filter screener by sector">
+              <option value="all">All sectors</option>
+            </select>
+            <select id="scr-filter-status" aria-label="Filter screener by status">
+              <option value="all">All statuses</option>
+              <option value="watching">Watching</option>
+              <option value="held">Held</option>
+              <option value="avoid">Avoid</option>
+            </select>
+            <label class="checkbox-pill">
+              <input id="scr-filter-confluence" type="checkbox" /> Thesis confluence only
+            </label>
+            <input id="scr-filter-search" type="search" placeholder="Search symbol/setup…" aria-label="Search screener" />
+            <button class="btn btn-icon" data-refresh-section="trader" type="button" title="Refresh screener">↻</button>
+          </div>
+        </div>
+        <div id="screener-buckets-bar" class="bucket-bar"></div>
+        <div id="screener-table-wrap" class="table-wrap"></div>
+      </article>
+
+      <div class="split-grid">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>Waiting &amp; Cleared Plans (Why)</h2>
+              <p class="muted small">Active proposals ready for human approval or entry.</p>
+            </div>
+            <button class="btn btn-icon" data-refresh-section="trader" type="button" title="Refresh plans">↻</button>
+          </div>
+          <div id="trader-waiting-wrap"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>Vetoed, Missed &amp; Passed (Why Not)</h2>
+              <p class="muted small">Mechanical vetoes and intentional passes preserved for review.</p>
+            </div>
+            <button class="btn btn-icon" data-refresh-section="trader" type="button" title="Refresh vetoed plans">↻</button>
+          </div>
+          <div id="trader-missed-wrap"></div>
+        </article>
+      </div>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2>Ladder Flow</h2>
+            <p class="muted small">Planned BUY / SELL / REVIEW levels from company cards relative to current price.</p>
+          </div>
+          <button class="btn btn-icon" data-refresh-section="trader" type="button" title="Refresh ladders">↻</button>
+        </div>
+        <div id="trader-ladders-wrap" class="ladder-grid"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2>Strategy &amp; Ladder Backtest Scorecard</h2>
+            <p class="muted small">Append-only trial log (<code>Trader/journal/backtest_runs.jsonl</code>) from any engine (Python, VectorBT, TradingView) — Auditor counts trials to guard against overfitting.</p>
+          </div>
+          <div class="card-controls">
+            <button class="btn btn-sm" data-copy-cmd="backtest_log" type="button">📋 Log Trial via CLI</button>
+            <button class="btn btn-icon" data-refresh-section="trader" type="button" title="Refresh backtests">↻</button>
+          </div>
+        </div>
+        <div id="trader-backtests-wrap" class="table-wrap"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2>Trades We Did (Ledger Rounds &amp; Post-Exit Mirror)</h2>
+            <p class="muted small">Click any symbol to open its full behavioral &amp; audit trail modal.</p>
+          </div>
+          <button class="btn btn-icon" data-refresh-section="trader" type="button" title="Refresh trades">↻</button>
+        </div>
+        <div id="trader-done-wrap" class="table-wrap"></div>
+      </article>
+    </section>
+
+    <!-- AUDITOR: Allocation Map (Thesis -> Driver -> Sector -> Company), Survivorship & Stress, Expandable Audit Log -->
+    <section id="panel-auditor" class="panel" role="tabpanel" hidden>
+      <div class="section-head">
+        <div>
+          <h1>Auditor · Survivorship</h1>
+          <p class="muted">Survivorship → Truth → Leakage → Attribution → Scorecards.</p>
+        </div>
+        <div class="section-actions">
+          <button class="btn btn-sm" data-copy-cmd="reconcile" type="button">📋 Copy `ddesk reconcile`</button>
+          <button class="btn btn-sm" data-action="reconcile" type="button">↻ Reconcile Now</button>
+          <button class="btn btn-sm" data-refresh-section="auditor" type="button">↻ Refresh Auditor</button>
+        </div>
+      </div>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2>Allocation Map <span class="muted small" style="font-weight:400">(Thesis › Driver › Sector › Company)</span></h2>
+            <p class="muted small" id="alloc-subtitle">Grouped by reason — zero hindsight.</p>
+          </div>
+          <div class="card-controls">
+            <div class="seg" role="group" aria-label="Allocation grouping">
+              <button class="seg-btn is-active" data-alloc-view="thesis" type="button">Thesis</button>
+              <button class="seg-btn" data-alloc-view="driver" type="button">Driver</button>
+              <button class="seg-btn" data-alloc-view="sector" type="button">Sector</button>
+              <button class="seg-btn" data-alloc-view="company" type="button">Company</button>
+            </div>
+            <button class="btn btn-icon" data-refresh-section="auditor" type="button" title="Refresh allocation">↻</button>
+          </div>
+        </div>
+        <div id="auditor-allocation-wrap" class="table-wrap"></div>
+      </article>
+
+      <div class="split-grid">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>Survivorship &amp; Drawdown</h2>
+              <p class="muted small">Cashflow-adjusted drawdown curve and active mechanical cap breaches.</p>
+            </div>
+            <button class="btn btn-icon" data-refresh-section="auditor" type="button" title="Refresh survival">↻</button>
+          </div>
+          <div id="auditor-survival-wrap"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>Cutthroat Stress Shocks</h2>
+              <p class="muted small">Estimated impact of configured single-name and sector drawdowns.</p>
+            </div>
+            <button class="btn btn-icon" data-refresh-section="auditor" type="button" title="Refresh stress shocks">↻</button>
+          </div>
+          <div id="auditor-shocks-wrap" class="table-wrap"></div>
+        </article>
+      </div>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2>Audit Log (Expand Mode)</h2>
+            <p class="muted small">Immutable timeline of persona handoffs, survivorship vetoes, and guardrail checks.</p>
+          </div>
+          <div class="card-controls">
+            <select id="audit-filter-actor" aria-label="Filter audit log by actor">
+              <option value="all">All actors</option>
+              <option value="auditor">Auditor</option>
+              <option value="trader">Trader</option>
+              <option value="researcher">Researcher</option>
+              <option value="human">Human</option>
+              <option value="desk">Desk</option>
+            </select>
+            <button id="audit-expand-all-btn" class="btn btn-sm" type="button">Expand All</button>
+            <button class="btn btn-icon" data-refresh-section="auditor" type="button" title="Refresh audit log">↻</button>
+          </div>
+        </div>
+        <div id="auditor-log-wrap" class="audit-log"></div>
+      </article>
+    </section>
+
+    <!-- DESK: System, Pipeline Runners, CLI Cheat Sheet, desk.toml & Custom Widget Extensions -->
+    <section id="panel-desk" class="panel" role="tabpanel" hidden>
+      <div class="section-head">
+        <div>
+          <h1>Desk · System</h1>
+          <p class="muted">Deterministic pipeline controls, CLI copy shortcuts, vault policy (<code>desk.toml</code>), and extensibility.</p>
+        </div>
+        <div class="section-actions">
+          <button class="btn btn-sm" data-action="rebuild_offline" type="button">▶ Rebuild Offline</button>
+          <button class="btn btn-sm" data-action="refresh_prices" type="button">↻ Refresh Prices</button>
+          <button class="btn btn-sm" data-action="ingest" type="button">↓ Ingest Sources</button>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>Pipeline Stages</h2>
+              <p class="muted small" id="desk-run-date">Latest run telemetry</p>
+            </div>
+            <button class="btn btn-icon" data-refresh-section="desk" type="button" title="Refresh pipeline status">↻</button>
+          </div>
+          <div id="desk-stages-wrap" class="table-wrap"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>CLI Quick Commands &amp; Extensions</h2>
+              <p class="muted small">Copy ready-to-run commands for this vault or add custom widgets/skills.</p>
+            </div>
+          </div>
+          <div id="desk-extensions-wrap"></div>
+        </article>
+      </div>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2>Active Vault Policy (<code>desk.toml</code>)</h2>
+            <p class="muted small">Read-only view of your configured budget, survival limits, and guardrails.</p>
+          </div>
+        </div>
+        <div id="desk-config-wrap" class="config-grid"></div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Native Modal Dialog: Company Audit Trail & Trade-History Mirror -->
+  <dialog id="stock-dialog" class="stock-dialog" aria-labelledby="stock-dialog-title">
+    <div class="dialog-head">
+      <div>
+        <h2 id="stock-dialog-title">Symbol</h2>
+        <p id="stock-dialog-sub" class="muted small"></p>
+      </div>
+      <button id="stock-dialog-close" class="btn btn-sm" type="button">✕ Close</button>
+    </div>
+    <div id="stock-dialog-body" class="dialog-body"></div>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 920" width="960" height="920" role="img" aria-labelledby="title desc">
+  <title id="title">d-desk — The Four Personas &amp; Ultimate Goals</title>
+  <desc id="desc">Four overlapping circles showing the four d-desk personas (Researcher: Signals, Trader: Strategies, Auditor: Survivorship, Desk: Decisions), their pairwise intersections, d-desk at the center, and the authority hierarchy below.</desc>
+
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .heading { font-size: 20px; font-weight: 700; fill: #0F172A; letter-spacing: -0.02em; }
+      .subhead { font-size: 13px; font-weight: 500; fill: #475569; }
+      .pname { font-size: 27px; font-weight: 750; fill: #FFFFFF; letter-spacing: -0.02em; }
+      .gpill { font-size: 11px; font-weight: 800; fill: #FFFFFF; letter-spacing: 0.09em; }
+      .prole { font-size: 13.5px; font-weight: 500; fill: #FFFFFF; fill-opacity: 0.94; }
+      .overlap { font-size: 13px; font-weight: 700; fill: #FFFFFF; }
+      .overlap-sub { font-size: 11px; font-weight: 500; fill: #FFFFFF; fill-opacity: 0.9; }
+      .center-title { font-size: 22px; font-weight: 800; fill: #FFFFFF; letter-spacing: -0.02em; }
+      .center-sub { font-size: 11px; font-weight: 600; fill: #CBD5E1; letter-spacing: 0.06em; }
+      .footer { font-size: 12.5px; font-weight: 600; fill: #334155; }
+    </style>
+    <filter id="soft-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0F172A" flood-opacity="0.14" />
+    </filter>
+  </defs>
+
+  <!-- Light rounded frame so SVG stays crisp on both GitHub Light and Dark themes -->
+  <rect x="8" y="8" width="944" height="904" rx="22" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2" />
+
+  <!-- Header -->
+  <g class="sans" text-anchor="middle">
+    <text x="480" y="54" class="heading">Separation of Concerns in d-desk</text>
+    <text x="480" y="76" class="subhead">Four isolated personas — extensible with any skills or data sources, each anchored to one ultimate goal</text>
+  </g>
+
+  <!-- Four overlapping circles (center: 480, 466 | R = 232 | offset = 144) -->
+  <g id="circles">
+    <!-- Researcher: Indigo (Top-Left) -->
+    <circle cx="336" cy="322" r="232" fill="#4338CA" fill-opacity="0.78" stroke="#312E81" stroke-opacity="0.28" stroke-width="2" />
+    <!-- Trader: Emerald (Top-Right) -->
+    <circle cx="624" cy="322" r="232" fill="#047857" fill-opacity="0.78" stroke="#064E3B" stroke-opacity="0.28" stroke-width="2" />
+    <!-- Auditor: Rose (Bottom-Right) -->
+    <circle cx="624" cy="610" r="232" fill="#BE123C" fill-opacity="0.78" stroke="#881337" stroke-opacity="0.28" stroke-width="2" />
+    <!-- Desk: Amber/Slate-Gold (Bottom-Left) -->
+    <circle cx="336" cy="610" r="232" fill="#B45309" fill-opacity="0.78" stroke="#78350F" stroke-opacity="0.28" stroke-width="2" />
+  </g>
+
+  <!-- 1. RESEARCHER (Top-Left) -->
+  <g class="sans" text-anchor="middle">
+    <g transform="translate(262, 200)" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.92">
+      <circle cx="-4" cy="-4" r="13" />
+      <line x1="6" y1="6" x2="16" y2="16" stroke-width="4.2" />
+    </g>
+    <text x="262" y="252" class="pname">Researcher</text>
+    <rect x="188" y="264" width="148" height="24" rx="12" fill="#1E1B4B" fill-opacity="0.45" />
+    <text x="262" y="280" class="gpill">GOAL · SIGNALS</text>
+    <text x="262" y="310" class="prole">Verify facts from noise</text>
+    <text x="262" y="329" class="prole">Blind to money &amp; P&amp;L</text>
+  </g>
+
+  <!-- 2. TRADER (Top-Right) -->
+  <g class="sans" text-anchor="middle">
+    <g transform="translate(698, 200)" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.92">
+      <polyline points="-16,10 -4,-2 4,4 16,-10" />
+      <polyline points="8,-10 16,-10 16,-2" />
+    </g>
+    <text x="698" y="252" class="pname">Trader</text>
+    <rect x="614" y="264" width="168" height="24" rx="12" fill="#022C22" fill-opacity="0.45" />
+    <text x="698" y="280" class="gpill">GOAL · STRATEGIES</text>
+    <text x="698" y="310" class="prole">Theses, ladders &amp; sizing</text>
+    <text x="698" y="329" class="prole">Invalidation before size</text>
+  </g>
+
+  <!-- 3. AUDITOR (Bottom-Right) -->
+  <g class="sans" text-anchor="middle">
+    <g transform="translate(698, 608)" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.92">
+      <path d="M0,-16 L14,-9 L14,2 C14,10 7,16 0,19 C-7,16 -14,10 -14,2 L-14,-9 Z" />
+      <polyline points="-5,2 -1,6 7,-4" />
+    </g>
+    <text x="698" y="660" class="pname">Auditor</text>
+    <rect x="606" y="672" width="184" height="24" rx="12" fill="#4C0519" fill-opacity="0.45" />
+    <text x="698" y="688" class="gpill">GOAL · SURVIVORSHIP</text>
+    <text x="698" y="718" class="prole">Caps, reconcile &amp; truth</text>
+    <text x="698" y="737" class="prole">Mechanical veto power</text>
+  </g>
+
+  <!-- 4. DESK (Bottom-Left) -->
+  <g class="sans" text-anchor="middle">
+    <g transform="translate(262, 608)" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.92">
+      <line x1="-15" y1="-9" x2="15" y2="-9" />
+      <circle cx="-5" cy="-9" r="3.5" fill="#FFFFFF" stroke="none" />
+      <line x1="-15" y1="2" x2="15" y2="2" />
+      <circle cx="6" cy="2" r="3.5" fill="#FFFFFF" stroke="none" />
+      <line x1="-15" y1="13" x2="15" y2="13" />
+      <circle cx="-2" cy="13" r="3.5" fill="#FFFFFF" stroke="none" />
+    </g>
+    <text x="262" y="660" class="pname">Desk</text>
+    <rect x="182" y="672" width="160" height="24" rx="12" fill="#451A03" fill-opacity="0.45" />
+    <text x="262" y="688" class="gpill">GOAL · DECISIONS</text>
+    <text x="262" y="718" class="prole">Orchestrate handoffs &amp; UI</text>
+    <text x="262" y="737" class="prole">Human holds the keys</text>
+  </g>
+
+  <!-- PAIRWISE OVERLAPS -->
+  <g class="sans" text-anchor="middle">
+    <!-- Top: Researcher ∩ Trader -->
+    <rect x="406" y="246" width="148" height="44" rx="10" fill="#0F172A" fill-opacity="0.32" />
+    <text x="480" y="265" class="overlap">Evidence-backed</text>
+    <text x="480" y="282" class="overlap-sub">theses &amp; confluence</text>
+
+    <!-- Right: Trader ∩ Auditor -->
+    <rect x="614" y="444" width="148" height="44" rx="10" fill="#0F172A" fill-opacity="0.32" />
+    <text x="688" y="463" class="overlap">Risk-sized,</text>
+    <text x="688" y="480" class="overlap-sub">rule-checked plans</text>
+
+    <!-- Bottom: Auditor ∩ Desk -->
+    <rect x="406" y="642" width="148" height="44" rx="10" fill="#0F172A" fill-opacity="0.32" />
+    <text x="480" y="661" class="overlap">Verified, safe</text>
+    <text x="480" y="678" class="overlap-sub">audit-backed choices</text>
+
+    <!-- Left: Desk ∩ Researcher -->
+    <rect x="198" y="444" width="148" height="44" rx="10" fill="#0F172A" fill-opacity="0.32" />
+    <text x="272" y="463" class="overlap">Unbiased</text>
+    <text x="272" y="480" class="overlap-sub">signal routing</text>
+  </g>
+
+  <!-- CENTER MEDALLION -->
+  <g filter="url(#soft-shadow)">
+    <circle cx="480" cy="466" r="64" fill="#0F172A" stroke="#FFFFFF" stroke-width="3.5" />
+  </g>
+  <g class="sans" text-anchor="middle">
+    <text x="480" y="463" class="center-title mono">d-desk</text>
+    <text x="480" y="483" class="center-sub">DECISION DESK</text>
+  </g>
+
+  <!-- Authority Bar Footer -->
+  <rect x="76" y="844" width="808" height="40" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+  <text x="480" y="869" text-anchor="middle" class="sans footer">
+    Authority Order:  Human (dated exception)  ›  Auditor (Survivorship)  ›  Trader (Strategies)  ›  Researcher (Signals)
+  </text>
+</svg>

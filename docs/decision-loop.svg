@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="1120" height="680" role="img" aria-labelledby="title desc">
+  <title id="title">d-desk — End-to-End Decision &amp; Feedback Loop</title>
+  <desc id="desc">Clean visual mind-map and architectural loop of d-desk showing how Open Data flows through Researcher (Signals), Trader (Strategies), Auditor (Survivorship Gate), Desk (Human Decision), and back through CSV Fills, Reconciliation, and Scorecards.</desc>
+
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .title { font-size: 21px; font-weight: 750; fill: #0F172A; letter-spacing: -0.02em; }
+      .subtitle { font-size: 13px; font-weight: 500; fill: #475569; }
+      .step-num { font-size: 11px; font-weight: 800; fill: #FFFFFF; }
+      .card-title { font-size: 16px; font-weight: 750; fill: #0F172A; }
+      .card-goal { font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; }
+      .bullet { font-size: 12px; font-weight: 500; fill: #334155; }
+      .edge-label { font-size: 11.5px; font-weight: 700; fill: #1E293B; }
+      .edge-sub { font-size: 10.5px; font-weight: 500; fill: #64748B; }
+      .hub-title { font-size: 18px; font-weight: 800; fill: #FFFFFF; }
+      .hub-sub { font-size: 10.5px; font-weight: 600; fill: #CBD5E1; letter-spacing: 0.05em; }
+      .pill-text { font-size: 11px; font-weight: 700; fill: #0F172A; }
+    </style>
+
+    <filter id="shadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.08" />
+    </filter>
+
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#4338CA" />
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#047857" />
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#BE123C" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B45309" />
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+  </defs>
+
+  <!-- Rounded Frame (clean on both GitHub Light and Dark themes) -->
+  <rect x="8" y="8" width="1104" height="664" rx="20" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2" />
+
+  <!-- Header -->
+  <g class="sans" text-anchor="middle">
+    <text x="560" y="46" class="title">End-to-End Decision &amp; Feedback Loop</text>
+    <text x="560" y="67" class="subtitle">Documents cross persona boundaries — raw reasoning never does. Every fill loops back to audit truth and score discipline.</text>
+  </g>
+
+  <!-- Subtle Mind-Map Radial Spokes from Center Hub (560, 352) -->
+  <g stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 4" fill="none">
+    <line x1="560" y1="352" x2="290" y2="205" />
+    <line x1="560" y1="352" x2="830" y2="205" />
+    <line x1="560" y1="352" x2="830" y2="495" />
+    <line x1="560" y1="352" x2="290" y2="495" />
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- FLOW ARROWS (Clockwise Closed Loop)                                   -->
+  <!-- ===================================================================== -->
+
+  <!-- Top: Researcher -> Trader -->
+  <path d="M 412 184 C 490 156, 630 156, 704 184" fill="none" stroke="#4338CA" stroke-width="2.6" marker-end="url(#arrow-indigo)" />
+  <g class="sans" text-anchor="middle">
+    <rect x="476" y="132" width="168" height="36" rx="9" fill="#EEF2FF" stroke="#C7D2FE" />
+    <text x="560" y="148" class="edge-label" fill="#312E81">Signal Brief</text>
+    <text x="560" y="162" class="edge-sub">Dated, immutable · blind to $</text>
+  </g>
+
+  <!-- Right: Trader -> Auditor -->
+  <path d="M 852 268 C 896 320, 896 385, 852 430" fill="none" stroke="#047857" stroke-width="2.6" marker-end="url(#arrow-emerald)" />
+  <g class="sans" text-anchor="middle">
+    <rect x="884" y="324" width="194" height="44" rx="9" fill="#ECFDF5" stroke="#A7F3D0" />
+    <text x="981" y="343" class="edge-label" fill="#065F46">Trade Proposal + Levels</text>
+    <text x="981" y="359" class="edge-sub">Anti-thesis &amp; Sell-if before size</text>
+  </g>
+
+  <!-- Bottom: Auditor -> Desk (Human Decision) -->
+  <path d="M 704 516 C 630 546, 490 546, 412 516" fill="none" stroke="#BE123C" stroke-width="2.6" marker-end="url(#arrow-rose)" />
+  <g class="sans" text-anchor="middle">
+    <rect x="466" y="528" width="188" height="38" rx="9" fill="#FFF1F2" stroke="#FECDD3" />
+    <text x="560" y="544" class="edge-label" fill="#9F1239">CLEARED or VETOED</text>
+    <text x="560" y="559" class="edge-sub">Mechanical caps &amp; cooldown gate</text>
+  </g>
+
+  <!-- Left: Desk (External Execution & Fills) -> Auditor / Researcher Feedback -->
+  <path d="M 268 430 C 224 385, 224 320, 268 268" fill="none" stroke="#B45309" stroke-width="2.6" marker-end="url(#arrow-amber)" />
+  <g class="sans" text-anchor="middle">
+    <rect x="38" y="324" width="198" height="44" rx="9" fill="#FFFBEB" stroke="#FDE68A" />
+    <text x="137" y="343" class="edge-label" fill="#92400E">Human Decides &amp; Logs</text>
+    <text x="137" y="359" class="edge-sub">Fills CSV + Handoff + Scorecards</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- TOP-LEFT CARD: 1. RESEARCHER (SIGNALS)                                -->
+  <!-- ===================================================================== -->
+  <g filter="url(#shadow)">
+    <rect x="148" y="114" width="264" height="154" rx="14" fill="#FFFFFF" stroke="#4338CA" stroke-width="2" />
+    <rect x="148" y="114" width="264" height="36" rx="14" fill="#4338CA" />
+    <rect x="148" y="136" width="264" height="14" fill="#4338CA" />
+  </g>
+  <g class="sans">
+    <circle cx="170" cy="132" r="10" fill="#1E1B4B" />
+    <text x="170" y="136" text-anchor="middle" class="step-num">1</text>
+    <text x="188" y="137" class="card-title" fill="#FFFFFF">Researcher</text>
+    <text x="398" y="136" text-anchor="end" class="card-goal" fill="#E0E7FF">SIGNALS</text>
+
+    <text x="166" y="174" class="bullet">• Inputs: RSS, filings, notes, Yahoo/CSV</text>
+    <text x="166" y="195" class="bullet">• 6-check bar: fact, origin, base rate</text>
+    <text x="166" y="216" class="bullet">• Scores strength &amp; signal backtests</text>
+    <rect x="164" y="230" width="232" height="24" rx="6" fill="#EEF2FF" />
+    <text x="174" y="246" class="mono" font-size="10.5" fill="#3730A3">Reads: universe.json (zero $ / P&amp;L)</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- TOP-RIGHT CARD: 2. TRADER (STRATEGIES)                                -->
+  <!-- ===================================================================== -->
+  <g filter="url(#shadow)">
+    <rect x="708" y="114" width="264" height="154" rx="14" fill="#FFFFFF" stroke="#047857" stroke-width="2" />
+    <rect x="708" y="114" width="264" height="36" rx="14" fill="#047857" />
+    <rect x="708" y="136" width="264" height="14" fill="#047857" />
+  </g>
+  <g class="sans">
+    <circle cx="730" cy="132" r="10" fill="#022C22" />
+    <text x="730" y="136" text-anchor="middle" class="step-num">2</text>
+    <text x="748" y="137" class="card-title" fill="#FFFFFF">Trader</text>
+    <text x="958" y="136" text-anchor="end" class="card-goal" fill="#D1FAE5">STRATEGIES</text>
+
+    <text x="726" y="174" class="bullet">• Maps signals → theses &amp; screener</text>
+    <text x="726" y="195" class="bullet">• Reads mandatory Trade-History Mirror</text>
+    <text x="726" y="216" class="bullet">• Writes ladders, stops &amp; risk sizing</text>
+    <rect x="724" y="230" width="232" height="24" rx="6" fill="#ECFDF5" />
+    <text x="734" y="246" class="mono" font-size="10.5" fill="#065F46">Writes: cards/ · theses/ · plans/</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- BOTTOM-RIGHT CARD: 3. AUDITOR (SURVIVORSHIP)                          -->
+  <!-- ===================================================================== -->
+  <g filter="url(#shadow)">
+    <rect x="708" y="432" width="264" height="154" rx="14" fill="#FFFFFF" stroke="#BE123C" stroke-width="2" />
+    <rect x="708" y="432" width="264" height="36" rx="14" fill="#BE123C" />
+    <rect x="708" y="454" width="264" height="14" fill="#BE123C" />
+  </g>
+  <g class="sans">
+    <circle cx="730" cy="450" r="10" fill="#4C0519" />
+    <text x="730" y="454" text-anchor="middle" class="step-num">3</text>
+    <text x="748" y="455" class="card-title" fill="#FFFFFF">Auditor</text>
+    <text x="958" y="454" text-anchor="end" class="card-goal" fill="#FFE4E6">SURVIVORSHIP</text>
+
+    <text x="726" y="492" class="bullet">• Mechanical veto on caps &amp; cooldown</text>
+    <text x="726" y="513" class="bullet">• Reconciles fills.csv vs snapshot</text>
+    <text x="726" y="534" class="bullet">• No-hindsight attribution &amp; shocks</text>
+    <rect x="724" y="548" width="232" height="24" rx="6" fill="#FFF1F2" />
+    <text x="734" y="564" class="mono" font-size="10.5" fill="#9F1239">Priority: Survival › Truth › Leakage</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- BOTTOM-LEFT CARD: 4. DESK (DECISIONS & HUMAN)                         -->
+  <!-- ===================================================================== -->
+  <g filter="url(#shadow)">
+    <rect x="148" y="432" width="264" height="154" rx="14" fill="#FFFFFF" stroke="#B45309" stroke-width="2" />
+    <rect x="148" y="432" width="264" height="36" rx="14" fill="#B45309" />
+    <rect x="148" y="454" width="264" height="14" fill="#B45309" />
+  </g>
+  <g class="sans">
+    <circle cx="170" cy="450" r="10" fill="#451A03" />
+    <text x="170" y="454" text-anchor="middle" class="step-num">4</text>
+    <text x="188" y="455" class="card-title" fill="#FFFFFF">Desk + Human</text>
+    <text x="398" y="454" text-anchor="end" class="card-goal" fill="#FEF3C7">DECISIONS</text>
+
+    <text x="166" y="492" class="bullet">• Surfaces attention &amp; cleared plans</text>
+    <text x="166" y="513" class="bullet">• Human executes externally (0 orders)</text>
+    <text x="166" y="534" class="bullet">• Logs approvals &amp; dated exceptions</text>
+    <rect x="164" y="548" width="232" height="24" rx="6" fill="#FFFBEB" />
+    <text x="174" y="564" class="mono" font-size="10.5" fill="#92400E">Surfaces: ddesk CLI + Control UI</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CENTER MIND-MAP HUB: PLAIN-TEXT VAULT                                 -->
+  <!-- ===================================================================== -->
+  <g filter="url(#shadow)">
+    <rect x="448" y="294" width="224" height="116" rx="18" fill="#0F172A" stroke="#FFFFFF" stroke-width="3" />
+  </g>
+  <g class="sans" text-anchor="middle">
+    <text x="560" y="328" class="hub-title mono">d-desk vault</text>
+    <text x="560" y="347" class="hub-sub">PLAIN-TEXT SOURCE OF TRUTH</text>
+    <line x1="478" y1="360" x2="642" y2="360" stroke="#334155" stroke-width="1" />
+    <text x="560" y="379" class="mono" font-size="11" fill="#E2E8F0">desk.toml · fills.csv</text>
+    <text x="560" y="396" class="mono" font-size="11" fill="#94A3B8">*.md · *.jsonl · MANIFEST</text>
+  </g>
+
+  <!-- Bottom Legend Pill -->
+  <rect x="128" y="616" width="864" height="36" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+  <text x="560" y="638" text-anchor="middle" class="sans pill-text">
+    Closed Feedback Loop:  External Fills → Auditor Reconcile → Trade-History Mirror &amp; Scorecards → Better Signals &amp; Strategies
+  </text>
+</svg>
