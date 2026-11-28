@@ -13,19 +13,6 @@ Most retail investors don't fail from a shortage of indicators or stock tips. Th
 
 ---
 
-## Documentation Map
-
-| Guide | Read This When… |
-|---|---|
-| **[Demo Walkthrough (`demo/README.md`)](demo/README.md)** | You want to try the 5-stock synthetic demo offline in 60 seconds (`./demo/run-demo.sh`). |
-| **[Getting Started (`docs/GETTING_STARTED.md`)](docs/GETTING_STARTED.md)** | You're ready to set up your own private vault (`desk.toml`, `fills.csv`, thesis cards, Docker). |
-| **[Control Plane UI Guide (`docs/UI_GUIDE.md`)](docs/UI_GUIDE.md)** | You're opening the browser UI for the first time and want a tab-by-tab walkthrough. |
-| **[CLI vs. UI (`docs/CLI_VS_UI.md`)](docs/CLI_VS_UI.md)** | You want to know what `ddesk` CLI owns vs. what the browser Control Plane owns. |
-| **[Extending the Starter Pack (`docs/EXTENDING.md`)](docs/EXTENDING.md)** | You want to plug in custom skills, screeners, MCPs, data feeds, broker CSV importers, or UI widgets. |
-| **[Architecture (`ARCHITECTURE.md`)](ARCHITECTURE.md)** | You want the system laws, 3 data grades, authority order, and handoff contracts. |
-| **[Contributing (`CONTRIBUTING.md`)](CONTRIBUTING.md)** | You want to submit bug fixes, importers, skills, or UX improvements. |
-
----
 
 ## 60-Second Quickstart (Isolated Demo)
 
@@ -70,6 +57,21 @@ ddesk board --vault ~/my-desk-vault --open
 - **Auditor:** Switchable **Allocation Map** (*Thesis · Driver · Sector · Company*), cashflow-adjusted **Drawdown Curve**, **Cutthroat Stress Shocks**, and **Expandable Audit Log**.
 - **Desk (System):** Safe pipeline triggers (`Rebuild Offline`, `Refresh Prices`, `Ingest Sources`), stage status, live `desk.toml` policy viewer, and custom extension registry.
 
+___
+
+## Documentation Map
+
+| Guide | Read This When… |
+|---|---|
+| **[Demo Walkthrough (`demo/README.md`)](demo/README.md)** | You want to try the 5-stock synthetic demo offline in 60 seconds (`./demo/run-demo.sh`). |
+| **[Getting Started (`docs/GETTING_STARTED.md`)](docs/GETTING_STARTED.md)** | You're ready to set up your own private vault (`desk.toml`, `fills.csv`, thesis cards, Docker). |
+| **[Control Plane UI Guide (`docs/UI_GUIDE.md`)](docs/UI_GUIDE.md)** | You're opening the browser UI for the first time and want a tab-by-tab walkthrough. |
+| **[CLI vs. UI (`docs/CLI_VS_UI.md`)](docs/CLI_VS_UI.md)** | You want to know what `ddesk` CLI owns vs. what the browser Control Plane owns. |
+| **[Extending the Starter Pack (`docs/EXTENDING.md`)](docs/EXTENDING.md)** | You want to plug in custom skills, screeners, MCPs, data feeds, broker CSV importers, or UI widgets. |
+| **[Architecture (`ARCHITECTURE.md`)](ARCHITECTURE.md)** | You want the system laws, 3 data grades, authority order, and handoff contracts. |
+| **[Contributing (`CONTRIBUTING.md`)](CONTRIBUTING.md)** | You want to submit bug fixes, importers, skills, or UX improvements. |
+
+---
 ### Self-Hosted (Docker)
 
 ```bash
